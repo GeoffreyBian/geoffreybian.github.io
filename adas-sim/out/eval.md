@@ -12,24 +12,24 @@ Headline: cars are found at 58 to 62 % recall and 66 to 69 % precision at the st
 
 | Scene | Threshold | TP | FP (on map) | FP off map | FN | Precision | Precision incl. off map | Recall |
 |---|---|---|---|---|---|---|---|---|
-| scene | 2 m veh / 1 m ped | 2578 | 1394 | 832 | 2807 | 0.65 | 0.54 | 0.48 |
-| scene | 10 % of range | 3151 | 870 | 783 | 2234 | 0.78 | 0.66 | 0.58 |
-| scene2 | 2 m veh / 1 m ped | 1735 | 853 | 611 | 2099 | 0.67 | 0.54 | 0.45 |
-| scene2 | 10 % of range | 2127 | 697 | 365 | 1707 | 0.75 | 0.67 | 0.56 |
+| scene | 2 m veh / 1 m ped | 2543 | 1421 | 831 | 2842 | 0.64 | 0.53 | 0.47 |
+| scene | 10 % of range | 3116 | 903 | 774 | 2269 | 0.78 | 0.65 | 0.58 |
+| scene2 | 2 m veh / 1 m ped | 1714 | 874 | 615 | 2120 | 0.66 | 0.54 | 0.45 |
+| scene2 | 10 % of range | 2092 | 731 | 371 | 1742 | 0.74 | 0.66 | 0.55 |
 
 ## Per class (class must match)
 
 | Scene | Class | Precision (fixed) | Recall (fixed) | Precision (10 %) | Recall (10 %) |
 |---|---|---|---|---|---|
-| scene | car | 0.66 | 0.62 | 0.79 | 0.73 |
+| scene | car | 0.65 | 0.61 | 0.79 | 0.72 |
 | scene | truck | 0.28 | 0.52 | 0.35 | 0.67 |
 | scene | bus | n/a | 0.00 | n/a | 0.00 |
-| scene | pedestrian | 0.61 | 0.22 | 0.77 | 0.31 |
-| scene | cyclist | 0.15 | 0.03 | 0.40 | 0.12 |
-| scene2 | car | 0.69 | 0.57 | 0.77 | 0.64 |
-| scene2 | truck | 0.27 | 0.49 | 0.22 | 0.41 |
+| scene | pedestrian | 0.60 | 0.21 | 0.74 | 0.30 |
+| scene | cyclist | 0.12 | 0.03 | 0.40 | 0.13 |
+| scene2 | car | 0.68 | 0.57 | 0.75 | 0.63 |
+| scene2 | truck | 0.27 | 0.50 | 0.21 | 0.39 |
 | scene2 | bus | 0.00 | n/a | 0.00 | n/a |
-| scene2 | pedestrian | 0.70 | 0.14 | 0.89 | 0.34 |
+| scene2 | pedestrian | 0.68 | 0.14 | 0.89 | 0.33 |
 | scene2 | cyclist | 0.00 | n/a | 0.00 | n/a |
 
 ## Range error by range bin
@@ -38,21 +38,21 @@ Matched class-agnostic within max(3 m, 25 % of range). Signed = predicted minus 
 
 | Scene | Bin (m) | n | Median abs error (m) | Median signed (m) | Recall |
 |---|---|---|---|---|---|
-| scene | 0-10 | 459 | 0.30 | 0.08 | 0.71 |
-| scene | 10-20 | 1071 | 0.50 | 0.02 | 0.65 |
-| scene | 20-30 | 893 | 1.02 | -0.67 | 0.51 |
-| scene | 30-50 | 1475 | 1.44 | -0.58 | 0.32 |
-| scene2 | 0-10 | 548 | 0.32 | 0.10 | 0.91 |
-| scene2 | 10-20 | 708 | 0.73 | 0.37 | 0.59 |
-| scene2 | 20-30 | 835 | 1.65 | 0.45 | 0.26 |
-| scene2 | 30-50 | 785 | 2.32 | 0.13 | 0.29 |
+| scene | 0-10 | 457 | 0.28 | 0.10 | 0.71 |
+| scene | 10-20 | 1071 | 0.54 | 0.04 | 0.63 |
+| scene | 20-30 | 895 | 1.04 | -0.63 | 0.50 |
+| scene | 30-50 | 1473 | 1.41 | -0.52 | 0.31 |
+| scene2 | 0-10 | 548 | 0.30 | 0.08 | 0.91 |
+| scene2 | 10-20 | 704 | 0.79 | 0.35 | 0.58 |
+| scene2 | 20-30 | 833 | 1.66 | 0.43 | 0.26 |
+| scene2 | 30-50 | 785 | 2.38 | 0.28 | 0.28 |
 
 ## Tracking and velocity
 
 | Scene | ID switches | GT tracks matched at least once | Velocity error, moving GT (m/s) | Velocity error, static GT (m/s) |
 |---|---|---|---|---|
-| scene | 102 | 73 | 0.84 | 0.75 |
-| scene2 | 39 | 29 | 1.00 | 0.54 |
+| scene | 103 | 72 | 0.82 | 0.75 |
+| scene2 | 39 | 29 | 0.99 | 0.53 |
 
 ## Duplicates
 
@@ -60,8 +60,8 @@ The viewer used to show two boxes for one car fairly often. Two measures: the du
 
 | Scene | Dup rate (all) | Vehicles | People and riders | Duplicated GT | Overlap pairs per frame | Cross-camera | Same camera (two boxes) | Same camera, label pair | Tracker |
 |---|---|---|---|---|---|---|---|---|---|
-| scene | 3.8 % | 5.2 % | 1.6 % | 204 of 5385 | 1.55 | 9 | 114 | 30 | 51 |
-| scene2 | 2.6 % | 3.8 % | 0.2 % | 100 of 3834 | 0.78 | 3 | 72 | 17 | 8 |
+| scene | 3.8 % | 5.3 % | 1.4 % | 204 of 5385 | 1.55 | 12 | 115 | 25 | 52 |
+| scene2 | 2.6 % | 3.7 % | 0.2 % | 99 of 3834 | 0.81 | 3 | 73 | 15 | 8 |
 
 Before the fixes the rates were 6.5 % (vehicles 9.6 %) on scene and 4.7 % (6.8 %) on scene2, with 3.6 and 1.8 overlap pairs per frame; ablation row "first-version merge and tracker" reproduces them. The real duplicates came from two places. Tracker: a parked car beside the ego car is seen truncated by the side and corner cameras, its measurement jumps at each camera handover, a new track is born, and the old one kept being drawn while it coasted. Cross-camera: a car right beside the ego car is cut by the edges of two cameras, each lifted the centre of the part it saw, and the two landed about 2.5 m apart, outside the fixed merge radius. Fixes: a side-cut vehicle box now places the centre half a body length from its visible end (when the camera sees the vehicle's side; seen end-on, the cut removes width and only adds lateral variance), the cross-camera merge gates on both detections' covariances plus a calibrated per-camera range bias, capped at max(body length, 12 % of range), a coasting track is not drawn when it overlaps a track updated this frame, and two tracks that overlap for 3 frames become one unless one camera measured them in separate boxes. Most of what still counts is the same-camera category, which image crops showed is mostly two different cars in a queue or a parked row at 25 to 45 m placed close together by the range error, not two boxes on one car. Remaining real duplicates: a truck longer than the 7.5 m prior seen by two cameras shows as two boxes end to end, and rare near-car detector double boxes (whole car plus its rear half in one camera).
 
@@ -211,10 +211,10 @@ What this says about a real wide 4-camera kit:
 | decode resize | 65.5 | 25.6 | 4.0 | 4.0 |
 | det forward | 626.4 | 571.9 | 58.8 | 38.3 |
 | det postprocess | 29.9 | 15.9 | 0.6 | 0.4 |
-| lift | 3.0 | 2.0 | 0.5 | 0.5 |
-| merge track | 45.1 | 19.8 | 1.5 | 1.5 |
+| lift | 2.1 | 1.5 | 0.5 | 0.5 |
+| merge track | 31.0 | 15.0 | 1.5 | 1.5 |
 | threat | 0.1 | 0.1 | 0.1 | 0.1 |
-| total | 770.0 | 635.3 | 65.5 | 44.8 |
+| total | 755.0 | 630.0 | 65.5 | 44.8 |
 
 The M4 numbers are medians over 150 frames, PyTorch on MPS in FP32, on a machine shared with other work (plus or minus 20 %, and decode/resize on scene was slowed by other load). They show the pipeline runs at about 0.6 to 0.75 s per frame in the sim; they say nothing about real time.
 
