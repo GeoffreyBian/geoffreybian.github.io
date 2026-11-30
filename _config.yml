@@ -246,7 +246,7 @@ sass:
 # -----------------------------------------------------------------------------
 
 jekyll-minifier:
-  exclude: ['robots.txt']
+  exclude: ['robots.txt', 'adas-sim/**/*']
   uglifier_args:
     harmony: true
 
