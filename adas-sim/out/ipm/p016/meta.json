@@ -1,0 +1,18 @@
+{
+ "x_min": -19.98,
+ "x_max": 30,
+ "y_min": -19.97,
+ "y_max": 20,
+ "m_per_px": 0.07,
+ "width": 571,
+ "height": 714,
+ "orientation": "image up = +x forward, image right = -y",
+ "frames": 80,
+ "ego_footprint": {
+  "x_min": -1.0,
+  "x_max": 3.9,
+  "y_min": -1.0,
+  "y_max": 1.0
+ },
+ "pixel_to_ego": "x = x_max - (row+0.5)*m_per_px, y = y_max - (col+0.5)*m_per_px"
+}
