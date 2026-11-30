@@ -60,8 +60,8 @@ The viewer used to show two boxes for one car fairly often. Two measures: the du
 
 | Scene | Dup rate (all) | Vehicles | People and riders | Duplicated GT | Overlap pairs per frame | Cross-camera | Same camera (two boxes) | Same camera, label pair | Tracker |
 |---|---|---|---|---|---|---|---|---|---|
-| scene | 3.8 % | 5.3 % | 1.4 % | 204 of 5385 | 1.55 | 12 | 115 | 25 | 52 |
-| scene2 | 2.6 % | 3.7 % | 0.2 % | 99 of 3834 | 0.81 | 3 | 73 | 15 | 8 |
+| scene | 3.8 % | 5.3 % | 1.4 % | 204 of 5385 | 1.61 | 12 | 115 | 25 | 52 |
+| scene2 | 2.6 % | 3.7 % | 0.2 % | 99 of 3834 | 0.80 | 3 | 73 | 15 | 8 |
 
 Before the fixes the rates were 6.5 % (vehicles 9.6 %) on scene and 4.7 % (6.8 %) on scene2, with 3.6 and 1.8 overlap pairs per frame; ablation row "first-version merge and tracker" reproduces them. The real duplicates came from two places. Tracker: a parked car beside the ego car is seen truncated by the side and corner cameras, its measurement jumps at each camera handover, a new track is born, and the old one kept being drawn while it coasted. Cross-camera: a car right beside the ego car is cut by the edges of two cameras, each lifted the centre of the part it saw, and the two landed about 2.5 m apart, outside the fixed merge radius. Fixes: a side-cut vehicle box now places the centre half a body length from its visible end (when the camera sees the vehicle's side; seen end-on, the cut removes width and only adds lateral variance), the cross-camera merge gates on both detections' covariances plus a calibrated per-camera range bias, capped at max(body length, 12 % of range), a coasting track is not drawn when it overlaps a track updated this frame, and two tracks that overlap for 3 frames become one unless one camera measured them in separate boxes. Most of what still counts is the same-camera category, which image crops showed is mostly two different cars in a queue or a parked row at 25 to 45 m placed close together by the range error, not two boxes on one car. Remaining real duplicates: a truck longer than the 7.5 m prior seen by two cameras shows as two boxes end to end, and rare near-car detector double boxes (whole car plus its rear half in one camera).
 
@@ -208,13 +208,13 @@ What this says about a real wide 4-camera kit:
 
 | Stage | M4 measured, scene (MPS FP32) | M4 measured, scene2 | Orin NX 8 GB estimate (TensorRT INT8/FP16) | Orin NX 8 GB Super mode estimate |
 |---|---|---|---|---|
-| decode resize | 65.5 | 25.6 | 4.0 | 4.0 |
-| det forward | 626.4 | 571.9 | 58.8 | 38.3 |
-| det postprocess | 29.9 | 15.9 | 0.6 | 0.4 |
+| decode resize | 49.1 | 47.0 | 4.0 | 4.0 |
+| det forward | 549.5 | 522.0 | 58.8 | 38.3 |
+| det postprocess | 16.8 | 16.2 | 0.6 | 0.4 |
 | lift | 2.1 | 1.5 | 0.5 | 0.5 |
-| merge track | 31.0 | 15.0 | 1.5 | 1.5 |
+| merge track | 31.7 | 14.5 | 1.5 | 1.5 |
 | threat | 0.1 | 0.1 | 0.1 | 0.1 |
-| total | 755.0 | 630.0 | 65.5 | 44.8 |
+| total | 649.3 | 601.3 | 65.5 | 44.8 |
 
 The M4 numbers are medians over 150 frames, PyTorch on MPS in FP32, on a machine shared with other work (plus or minus 20 %, and decode/resize on scene was slowed by other load). They show the pipeline runs at about 0.6 to 0.75 s per frame in the sim; they say nothing about real time.
 
